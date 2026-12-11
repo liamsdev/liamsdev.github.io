@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>William Luvianus · Data Engineering & ML Portfolio</title>
+  <meta name="description" content="Portfolio of William Luvianus, Informatics student at Universitas Atma Jaya Yogyakarta and aspiring Data Engineer working with Python, SQL, machine learning and Laravel." />
+  <meta property="og:title" content="William Luvianus · Portfolio" />
+  <meta property="og:description" content="Aspiring Data Engineer · Python, SQL, Machine Learning, Streamlit, Laravel" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/188036385?v=4" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/188036385?s=64&v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <a href="#top" class="nav-logo">WL<span>.</span></a>
+    <nav>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow mono">&gt; hello_world.py</p>
+        <h1>Hi, I'm <span class="grad">William Luvianus</span></h1>
+        <p class="hero-role">Aspiring Data Engineer · ML &amp; BI enthusiast</p>
+        <p class="hero-sub">
+          Informatics student at Universitas Atma Jaya Yogyakarta. I turn raw data into clean pipelines,
+          trained models and dashboards people can act on, and I ship web apps that real clients use.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View my work</a>
+          <a href="https://www.linkedin.com/in/william-luvianus" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+          <a href="https://github.com/liamsdev" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+        </div>
+        <ul class="hero-meta">
+          <li><span class="dot"></span>Open to internships</li>
+          <li>📍 Yogyakarta, Indonesia</li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-ring">
+          <img src="https://avatars.githubusercontent.com/u/188036385?s=460&v=4" alt="Photo of William Luvianus" width="320" height="320" />
+        </div>
+        <div class="code-card mono" aria-hidden="true">
+          <div><span class="k">SELECT</span> skill, level</div>
+          <div><span class="k">FROM</span> william.stack</div>
+          <div><span class="k">WHERE</span> passion = <span class="s">'data'</span>;</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section reveal">
+      <h2 class="section-title"><span class="mono num">01.</span> About me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm an Informatics student at <strong>Universitas Atma Jaya Yogyakarta (UAJY)</strong> with a strong interest in
+            <strong>data engineering</strong>: building ETL pipelines, designing data warehouses and delivering
+            <strong>business intelligence</strong> that helps people make better decisions.
+          </p>
+          <p>
+            Through my coursework I've trained and deployed machine learning models, from classic classifiers to
+            regression and clustering, as interactive <strong>Streamlit</strong> apps. Outside the classroom I've built
+            and deployed a production <strong>Laravel</strong> website for a real company, handling everything from the
+            admin panel to hosting.
+          </p>
+          <p>
+            Right now I'm focused on growing my data engineering skills with end-to-end projects that take data from raw
+            source to warehouse to dashboard.
+          </p>
+        </div>
+        <ul class="stats">
+          <li><strong>8</strong><span>ML models built &amp; deployed</span></li>
+          <li><strong>1</strong><span>Live client website in production</span></li>
+          <li><strong>4</strong><span>Areas: Data · ML · BI · Web</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section reveal">
+      <h2 class="section-title"><span class="mono num">02.</span> Skills &amp; tools</h2>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <h3>🗄️ Data &amp; Databases</h3>
+          <ul class="chips">
+            <li>Python</li><li>SQL</li><li>Pandas</li><li>NumPy</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>ETL</li><li>Data Warehouse</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3>🤖 Machine Learning</h3>
+          <ul class="chips">
+            <li>scikit-learn</li><li>XGBoost</li><li>SciPy</li><li>Classification</li><li>Regression</li><li>Clustering</li><li>Jupyter</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3>📊 Visualization &amp; BI</h3>
+          <ul class="chips">
+            <li>Streamlit</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>Dashboards</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3>🌐 Web Development</h3>
+          <ul class="chips">
+            <li>PHP</li><li>Laravel</li><li>Tailwind CSS</li><li>Alpine.js</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>Vite</li><li>Git</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section reveal">
+      <h2 class="section-title"><span class="mono num">03.</span> Selected work</h2>
+
+      <article class="project featured">
+        <div class="project-head">
+          <span class="badge">Client project · Live</span>
+          <h3>PT Sari Cipta Sukses: Company Website &amp; Product Catalogue</h3>
+        </div>
+        <p>
+          A full company profile and product catalogue site for a real client, built and deployed end to end.
+          The client manages products, the catalogue hero and company details through a secure admin panel,
+          while I handle hosting, domain and maintenance.
+        </p>
+        <ul class="bullets">
+          <li>Admin panel for products, catalogue content and company settings</li>
+          <li>Hardened auth: public registration and email reset disabled, CLI tools for admin recovery</li>
+          <li>Deployed on shared hosting with a MySQL database</li>
+        </ul>
+        <div class="project-foot">
+          <ul class="tags"><li>Laravel</li><li>PHP</li><li>Blade</li><li>Tailwind CSS</li><li>Alpine.js</li><li>MySQL</li></ul>
+          <a class="link" href="https://sariciptasukses.com" target="_blank" rel="noopener">Visit site ↗</a>
+        </div>
+      </article>
+
+      <article class="project featured">
+        <div class="project-head">
+          <span class="badge">Team project · Machine Learning</span>
+          <h3>Student Learning Style &amp; GPA Prediction</h3>
+        </div>
+        <p>
+          Final project for the Machine Learning course, built with Selly Monica. We collected an anonymous survey on
+          students' study habits, learning environment and use of technology, then trained two models: one
+          <strong>classifies a student's learning style</strong> and one <strong>predicts GPA</strong>.
+        </p>
+        <ul class="bullets">
+          <li>End-to-end workflow: survey data → cleaning &amp; EDA → model selection → deployment</li>
+          <li>Best classification and regression models exported and served in a Streamlit app</li>
+          <li>Form-based UI where students enter their profile and get instant predictions</li>
+        </ul>
+        <div class="project-foot">
+          <ul class="tags"><li>Python</li><li>Pandas</li><li>scikit-learn</li><li>SciPy</li><li>Seaborn</li><li>Streamlit</li></ul>
+        </div>
+      </article>
+
+      <h3 class="sub-title">Machine learning lab series</h3>
+      <p class="sub-desc">Six models, each trained in Jupyter and deployed as its own interactive Streamlit app.</p>
+      <div class="mini-grid">
+        <article class="mini">
+          <span class="mini-icon">🌸</span>
+          <h4>Iris Classification: Perceptron</h4>
+          <p>Single-layer perceptron classifying iris species from flower measurements.</p>
+          <ul class="tags sm"><li>Perceptron</li><li>scikit-learn</li></ul>
+        </article>
+        <article class="mini">
+          <span class="mini-icon">🌳</span>
+          <h4>Iris Classification: Random Forest</h4>
+          <p>Ensemble model for the same task, to compare against the perceptron.</p>
+          <ul class="tags sm"><li>Random Forest</li><li>Ensemble</li></ul>
+        </article>
+        <article class="mini">
+          <span class="mini-icon">🧬</span>
+          <h4>Breast Cancer Diagnosis</h4>
+          <p>Classifier over 21 diagnostic features with prediction probabilities.</p>
+          <ul class="tags sm"><li>Classification</li><li>Healthcare</li></ul>
+        </article>
+        <article class="mini">
+          <span class="mini-icon">🍷</span>
+          <h4>Wine Classification</h4>
+          <p>Gradient-boosted model predicting wine class from its chemical profile.</p>
+          <ul class="tags sm"><li>XGBoost</li><li>Multiclass</li></ul>
+        </article>
+        <article class="mini">
+          <span class="mini-icon">🏠</span>
+          <h4>Ames House Price Prediction</h4>
+          <p>Regression model estimating house prices, with an explanation of each prediction.</p>
+          <ul class="tags sm"><li>Regression</li><li>Explainability</li></ul>
+        </article>
+        <article class="mini">
+          <span class="mini-icon">🟢</span>
+          <h4>K-Means Clustering</h4>
+          <p>Interactive clustering app: generate data, fit K-Means and assign new points to a cluster.</p>
+          <ul class="tags sm"><li>K-Means</li><li>Plotly</li></ul>
+        </article>
+      </div>
+
+      <h3 class="sub-title">Tools &amp; web</h3>
+      <div class="mini-grid two">
+        <article class="mini">
+          <span class="mini-icon">🧮</span>
+          <h4>Printing Material Calculator</h4>
+          <p>Lightweight web tool that estimates material usage for printing jobs, built with vanilla HTML and JavaScript.</p>
+          <ul class="tags sm"><li>HTML</li><li>JavaScript</li></ul>
+        </article>
+        <article class="mini">
+          <span class="mini-icon">🧩</span>
+          <h4>Web Programming Coursework</h4>
+          <p>Form validation and control-flow exercises in JavaScript and XHTML.</p>
+          <ul class="tags sm"><li>JavaScript</li><li>XHTML</li><li>CSS</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact reveal">
+      <p class="mono num">04. What's next?</p>
+      <h2>Let's work together</h2>
+      <p>
+        I'm looking for <strong>internship opportunities</strong> in data engineering, data analytics or BI.
+        Whether you have a role, a project or just want to talk data, feel free to reach out.
+      </p>
+      <div class="hero-actions center">
+        <a href="https://www.linkedin.com/in/william-luvianus" target="_blank" rel="noopener" class="btn btn-primary">Message me on LinkedIn</a>
+        <a href="https://github.com/liamsdev" target="_blank" rel="noopener" class="btn btn-ghost">Follow on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by William Luvianus · <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
