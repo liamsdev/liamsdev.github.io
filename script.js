@@ -7,8 +7,16 @@ const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+// Theme toggle (light / dark), remembered across visits
+document.querySelector(".theme-toggle").addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
+});
+
 // Mobile menu
-const toggle = document.querySelector(".nav-toggle");
+const toggle = document.querySelector(".menu-toggle");
 const links = document.querySelector(".nav-links");
 toggle.addEventListener("click", () => {
   const open = links.classList.toggle("open");
