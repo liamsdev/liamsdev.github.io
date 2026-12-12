@@ -116,6 +116,27 @@
 
       <article class="feature">
         <div class="feature-meta mono">
+          <span>Data Engineering</span><span>Personal project</span>
+        </div>
+        <h3>E-commerce ETL pipeline &amp; data warehouse</h3>
+        <p>
+          A batch pipeline that turns messy marketplace exports (mixed date formats, rupiah price strings, duplicate
+          rows, orphan keys) into a <strong>star-schema warehouse</strong> with full history, data-quality gates and
+          an audit trail, plus a dashboard on top.
+        </p>
+        <ul class="points">
+          <li>SCD type 2 dimensions, with facts joined to the version valid at order time (ASOF join)</li>
+          <li>13 data-quality checks per batch: a failed check rolls the whole batch back</li>
+          <li>Idempotent reloads, rejected rows logged with a reason, tests and CI on every push</li>
+        </ul>
+        <div class="feature-foot">
+          <ul class="tags mono"><li>Python</li><li>SQL</li><li>DuckDB</li><li>Pandas</li><li>pytest</li><li>GitHub Actions</li><li>Streamlit</li></ul>
+          <a class="arrow-link" href="https://github.com/liamsdev/ecommerce-etl-data-warehouse" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-meta mono">
           <span>Client project</span><span class="live">● Live</span>
         </div>
         <h3>PT Sari Cipta Sukses: company website &amp; product catalogue</h3>
