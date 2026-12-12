@@ -176,7 +176,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
 .about-body strong { color: var(--text); }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 36px; border-top: 1px solid var(--line); }
 .facts div { padding-top: 20px; }
-.facts dt { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+.facts dt { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--accent); }
 .facts dd { font-size: .82rem; color: var(--muted); margin-top: 8px; }
 
 /* WORK */
@@ -266,6 +266,6 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
   .rows .d { grid-column: 2; }
   .rows .k { grid-column: 2; text-align: left; }
   .skills { grid-template-columns: 1fr; gap: 28px; }
-  .facts dt { font-size: 2rem; }
+  .facts dt { font-size: 1.6rem; }
   .footer { padding: 24px 20px; }
 }
