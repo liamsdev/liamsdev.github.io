@@ -1,44 +1,232 @@
-// Year in footer
-document.getElementById("year").textContent = new Date().getFullYear();
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// Nav border on scroll
-const nav = document.querySelector(".nav");
-const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+  $("#year").textContent = new Date().getFullYear();
 
-// Theme toggle (light / dark), remembered across visits
-document.querySelector(".theme-toggle").addEventListener("click", () => {
-  const root = document.documentElement;
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  localStorage.setItem("theme", next);
-});
+  /* ── tech marquee content ── */
+  const icons = [
+    ["python", "Python"], ["postgres", "PostgreSQL"], ["mysql", "MySQL"], ["sqlite", "SQLite"],
+    ["sklearn", "scikit-learn"], ["laravel", "Laravel"], ["php", "PHP"], ["tailwind", "Tailwind"],
+    ["js", "JavaScript"], ["html", "HTML"], ["css", "CSS"], ["git", "Git"],
+    ["githubactions", "GitHub Actions"], ["vscode", "VS Code"],
+  ];
+  const words = ["ETL", "data-warehouse", "star-schema", "SCD2", "DuckDB", "Pandas", "Streamlit", "XGBoost",
+    "Plotly", "pytest", "Jupyter", "data-quality", "BI-dashboards", "Alpine.js"];
+  const iconsHTML = icons.map(([k, n]) =>
+    `<span class="tech"><img src="https://skillicons.dev/icons?i=${k}" alt="" loading="lazy" width="26" height="26">${n}</span>`).join("");
+  const wordsHTML = words.map((w) => `<span class="word">${w}</span>`).join("");
+  $("#icons-track").innerHTML = iconsHTML + iconsHTML;
+  $("#words-track").innerHTML = wordsHTML + wordsHTML;
 
-// Mobile menu
-const toggle = document.querySelector(".menu-toggle");
-const links = document.querySelector(".nav-links");
-toggle.addEventListener("click", () => {
-  const open = links.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
-});
-links.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    links.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  })
-);
-
-// Reveal sections on scroll
-const io = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("visible");
-        io.unobserve(e.target);
-      }
+  /* ── split hero name into letters ── */
+  $$(".name .split").forEach((el) => {
+    const text = el.textContent;
+    el.textContent = "";
+    [...text].forEach((ch, i) => {
+      const s = document.createElement("span");
+      s.className = "char";
+      s.style.setProperty("--ci", i + (el.classList.contains("grad") ? 7 : 0));
+      s.textContent = ch;
+      el.appendChild(s);
     });
-  },
-  { threshold: 0.08 }
-);
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    el.setAttribute("aria-hidden", "true");
+  });
+
+  /* ── typing roles ── */
+  const typed = $(".typed");
+  if (typed) {
+    const list = typed.dataset.words.split("|");
+    if (reduce) typed.textContent = list[0];
+    else {
+      let w = 0, c = 0, del = false;
+      const tick = () => {
+        const word = list[w];
+        typed.textContent = word.slice(0, c);
+        if (!del && c < word.length) { c++; setTimeout(tick, 70); }
+        else if (!del) { del = true; setTimeout(tick, 1700); }
+        else if (c > 0) { c--; setTimeout(tick, 35); }
+        else { del = false; w = (w + 1) % list.length; setTimeout(tick, 350); }
+      };
+      setTimeout(tick, 1300);
+    }
+  }
+
+  /* ── terminal lines appear one by one ── */
+  const pre = $(".term pre");
+  if (pre) {
+    const lines = pre.innerHTML.split("\n");
+    pre.innerHTML = lines.map((l) => `<span class="line">${l}</span>`).join("");
+    const spans = $$(".line", pre);
+    spans.forEach((s, i) => setTimeout(() => s.classList.add("on"), reduce ? 0 : 1600 + i * 450));
+  }
+
+  /* ── scroll reveal ── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  $$(".reveal").forEach((el) => io.observe(el));
+
+  /* ── nav: active section + sliding indicator ── */
+  const links = $$(".pill ul a");
+  const indicator = $(".pill-indicator");
+  const pill = $(".pill");
+  const moveIndicator = (a) => {
+    if (!a) return;
+    const pr = pill.getBoundingClientRect(), r = a.getBoundingClientRect();
+    indicator.style.width = r.width + "px";
+    indicator.style.transform = `translateX(${r.left - pr.left}px)`;
+    indicator.style.opacity = 1;
+  };
+  let current = "home";
+  const setActive = (id) => {
+    current = id;
+    links.forEach((a) => a.classList.toggle("active", a.dataset.link === id));
+    moveIndicator(links.find((a) => a.dataset.link === id));
+  };
+  const sections = $$("main > section[id]");
+  const spy = () => {
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let id = sections[0].id;
+    sections.forEach((s) => { if (s.offsetTop <= y) id = s.id; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) id = sections[sections.length - 1].id;
+    if (id !== current || !indicator.style.width) setActive(id);
+  };
+  addEventListener("scroll", spy, { passive: true });
+  addEventListener("resize", () => moveIndicator(links.find((a) => a.dataset.link === current)));
+  document.fonts?.ready.then(() => setActive(current));
+  spy();
+
+  /* ── timeline progress line ── */
+  const tl = $(".timeline");
+  if (tl) {
+    const upd = () => {
+      const r = tl.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
+      tl.style.setProperty("--progress", p.toFixed(3));
+    };
+    addEventListener("scroll", upd, { passive: true });
+    upd();
+  }
+
+  if (!finePointer || reduce) { drawNetwork(); return; }
+
+  /* ── cursor spotlight ── */
+  const spot = $(".spotlight");
+  let tx = innerWidth / 2, ty = innerHeight / 3, sx = tx, sy = ty;
+  addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  (function loop() {
+    sx += (tx - sx) * 0.12; sy += (ty - sy) * 0.12;
+    spot.style.setProperty("--sx", sx + "px");
+    spot.style.setProperty("--sy", sy + "px");
+    requestAnimationFrame(loop);
+  })();
+
+  /* ── border glow follows mouse ── */
+  $$(".spot").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", e.clientX - r.left + "px");
+      el.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  });
+
+  /* ── 3D tilt ── */
+  $$(".tilt").forEach((el) => {
+    const max = parseFloat(el.dataset.tilt || 8);
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.classList.add("is-tilting");
+      el.style.setProperty("--ry", ((px - 0.5) * max * 2).toFixed(2) + "deg");
+      el.style.setProperty("--rx", ((0.5 - py) * max * 2).toFixed(2) + "deg");
+      el.style.setProperty("--hx", (px * 100).toFixed(1) + "%");
+      el.style.setProperty("--hy", (py * 100).toFixed(1) + "%");
+    });
+    el.addEventListener("pointerleave", () => {
+      el.classList.remove("is-tilting");
+      el.style.setProperty("--rx", "0deg");
+      el.style.setProperty("--ry", "0deg");
+    });
+  });
+
+  /* ── magnetic buttons ── */
+  $$(".magnetic").forEach((b) => {
+    b.addEventListener("pointermove", (e) => {
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.35;
+      b.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
+
+  drawNetwork();
+
+  /* ── animated data network on canvas ── */
+  function drawNetwork() {
+    const cv = $("#net");
+    const ctx = cv.getContext("2d");
+    let w, h, dpr, nodes = [];
+    const mouse = { x: -9999, y: -9999 };
+    const LINK = 130, MOUSE = 190;
+
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = cv.width = Math.floor(innerWidth * dpr);
+      h = cv.height = Math.floor(innerHeight * dpr);
+      const count = Math.min(120, Math.round((innerWidth * innerHeight) / 13000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25 * dpr, vy: (Math.random() - 0.5) * 0.25 * dpr,
+        r: (Math.random() * 1.4 + 0.6) * dpr,
+        hue: Math.random() < 0.15 ? 270 : Math.random() < 0.5 ? 200 : 225,
+      }));
+    };
+    resize();
+    addEventListener("resize", resize);
+    if (finePointer) {
+      addEventListener("pointermove", (e) => { mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr; }, { passive: true });
+      document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+    }
+
+    const frame = () => {
+      ctx.clearRect(0, 0, w, h);
+      const L = LINK * dpr, M = MOUSE * dpr;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        if (!reduce) {
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+          const dxm = mouse.x - a.x, dym = mouse.y - a.y, dm = Math.hypot(dxm, dym);
+          if (dm < M && dm > 1) { a.x += (dxm / dm) * 0.35 * dpr; a.y += (dym / dm) * 0.35 * dpr; }
+        }
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+          if (d < L * L) {
+            const o = (1 - Math.sqrt(d) / L) * 0.22;
+            ctx.strokeStyle = `rgba(122,162,255,${o})`;
+            ctx.lineWidth = dpr * 0.8;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(mouse.x - a.x, mouse.y - a.y);
+        if (dm < M) {
+          ctx.strokeStyle = `rgba(56,189,248,${(1 - dm / M) * 0.45})`;
+          ctx.lineWidth = dpr;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+        ctx.fillStyle = `hsla(${a.hue}, 95%, 72%, ${dm < M ? 0.95 : 0.6})`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r * (dm < M ? 1.6 : 1), 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduce && !document.hidden) requestAnimationFrame(frame);
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !reduce) requestAnimationFrame(frame); });
+    frame();
+  }
+})();
