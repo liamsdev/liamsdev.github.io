@@ -308,6 +308,10 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing:
 .hero .reveal[data-delay="4"] { --d: 0.7s; } .hero .reveal[data-delay="5"] { --d: 0.85s; } .hero .reveal[data-delay="6"] { --d: 1s; }
 
 /* ───────── responsive ───────── */
+@media (max-width: 1180px) and (min-width: 961px) {
+  .card3d { width: min(290px, 78vw); }
+  .term { bottom: -64px; right: 0; }
+}
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; padding-top: 110px; gap: 20px; text-align: left; }
   .hero-visual { min-height: 470px; order: 2; }
