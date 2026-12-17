@@ -28,7 +28,7 @@
     ["js", "JavaScript"], ["html", "HTML"], ["css", "CSS"], ["git", "Git"],
     ["githubactions", "GitHub Actions"], ["vscode", "VS Code"],
   ];
-  const words = ["ETL", "data-warehouse", "star-schema", "SCD2", "DuckDB", "Pandas", "Streamlit", "XGBoost",
+  const words = ["ETL", "ELT", "dbt", "Medallion", "data-warehouse", "star-schema", "SCD2", "DuckDB", "Pandas", "Streamlit", "XGBoost",
     "Plotly", "pytest", "Jupyter", "data-quality", "BI-dashboards", "Alpine.js"];
   const iconsHTML = icons.map(([k, n]) =>
     `<span class="tech"><img src="https://skillicons.dev/icons?i=${k}" alt="" loading="lazy" width="26" height="26">${n}</span>`).join("");
