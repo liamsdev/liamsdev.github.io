@@ -195,3 +195,43 @@ kbd { font-family: var(--mono); font-size: 0.7rem; padding: 1px 6px; border-radi
 /* highlighter swipes across after the words land */
 .cine .about-big .hl { background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 0.9s cubic-bezier(0.77, 0, 0.18, 1) 0.9s; }
 .cine .about-big.in .hl { background-size: 100% 100%; }
+
+/* ───────── GSAP: pipeline flow ───────── */
+.flow { --p: 1; margin-top: 64px; }
+.flow-title { margin: 0 0 26px; font-size: 0.76rem; color: var(--faint); text-transform: uppercase; letter-spacing: 0.14em; }
+.flow-body { position: relative; }
+.flow-track { position: absolute; left: 12.5%; right: 12.5%; top: 28px; height: 2px; background: var(--line-2); }
+.flow-fill { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p)); background: var(--grad);
+  box-shadow: 0 0 14px rgba(91, 133, 255, 0.7); }
+.flow-dot { position: absolute; top: 50%; left: calc(var(--p) * 100%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35), 0 0 20px var(--cyan); opacity: 0; transition: opacity 0.3s; }
+.flow.scrub .flow-dot { opacity: 1; }
+.flow-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; text-align: center; }
+.flow-step .node { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px; color: var(--faint);
+  background: #0b1024; border: 1px solid var(--line-2); transition: color 0.4s, background 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.5s var(--ease); }
+.flow-step b { display: block; font-size: 1rem; margin-bottom: 2px; transition: opacity 0.4s; }
+.flow-step span:not(.node) { color: var(--muted); font-size: 0.88rem; transition: opacity 0.4s; }
+.flow-step:not(.on) b, .flow-step:not(.on) span:not(.node) { opacity: 0.35; }
+.flow-step.on .node { color: #fff; transform: translateY(-4px); border-color: rgba(122, 162, 255, 0.7);
+  background: linear-gradient(135deg, rgba(91, 133, 255, 0.4), rgba(167, 139, 250, 0.3)); box-shadow: 0 0 26px rgba(91, 133, 255, 0.45); }
+@media (max-width: 640px) {
+  .flow-track { left: 27px; right: auto; top: 28px; bottom: 28px; width: 2px; height: auto; }
+  .flow-fill { transform-origin: 50% 0; transform: scaleY(var(--p)); }
+  .flow-dot { top: calc(var(--p) * 100%); left: 50%; }
+  .flow-steps { grid-template-columns: 1fr; gap: 22px; text-align: left; }
+  .flow-step { display: flex; align-items: center; gap: 16px; }
+  .flow-step .node { margin: 0; flex: 0 0 56px; }
+  .flow-step.on .node { transform: none; }
+}
+
+/* ───────── GSAP: pinned horizontal projects ───────── */
+.hpin-bar { display: none; }
+.hpin-on { width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; padding: 6px 0 10px; }
+.hpin-on .projects { display: flex; width: max-content; gap: 26px; padding: 0 max(28px, calc((100vw - 1160px) / 2 + 28px)); will-change: transform; }
+.hpin-on .project { flex: 0 0 min(560px, 44vw); }
+.hpin-on .project .shot { aspect-ratio: 16 / 9; }
+.hpin-on .hpin-bar { display: flex; align-items: center; gap: 16px; width: min(1104px, calc(100vw - 56px)); margin: 24px auto 0; }
+.hpin-on .hpin-track { flex: 1; display: block; height: 2px; background: var(--line-2); }
+.hpin-on .hpin-track i { display: block; height: 100%; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 0 10px rgba(91, 133, 255, 0.6); }
+.hpin-on .hpin-bar span { font-size: 0.74rem; color: var(--faint); white-space: nowrap; }
+@media (max-height: 860px) { .hpin-on .project .points { display: none; } }
