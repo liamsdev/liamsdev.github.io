@@ -6,6 +6,19 @@
 
   $("#year").textContent = new Date().getFullYear();
 
+  /* run hero entrance after the boot intro (fx.js) finishes */
+  let introDone = !document.documentElement.classList.contains("is-loading");
+  const introQueue = [];
+  const onIntro = (fn) => (introDone ? fn() : introQueue.push(fn));
+  const finishIntro = () => {
+    if (introDone) return;
+    introDone = true;
+    document.documentElement.classList.remove("is-loading");
+    introQueue.splice(0).forEach((fn) => fn());
+  };
+  window.addEventListener("intro:done", finishIntro);
+  setTimeout(finishIntro, 5200);
+
   /* ── tech marquee content ── */
   const icons = [
     ["python", "Python"], ["postgres", "PostgreSQL"], ["mysql", "MySQL"], ["sqlite", "SQLite"],
@@ -50,7 +63,7 @@
         else if (c > 0) { c--; setTimeout(tick, 35); }
         else { del = false; w = (w + 1) % list.length; setTimeout(tick, 350); }
       };
-      setTimeout(tick, 1300);
+      onIntro(() => setTimeout(tick, 1300));
     }
   }
 
@@ -60,7 +73,7 @@
     const lines = pre.innerHTML.split("\n");
     pre.innerHTML = lines.map((l) => `<span class="line">${l}</span>`).join("");
     const spans = $$(".line", pre);
-    spans.forEach((s, i) => setTimeout(() => s.classList.add("on"), reduce ? 0 : 1600 + i * 450));
+    onIntro(() => spans.forEach((s, i) => setTimeout(() => s.classList.add("on"), reduce ? 0 : 1600 + i * 450)));
   }
 
   /* ── scroll reveal ── */
@@ -69,7 +82,7 @@
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  $$(".reveal").forEach((el) => io.observe(el));
+  onIntro(() => $$(".reveal").forEach((el) => io.observe(el)));
 
   /* ── nav: active section + sliding indicator ── */
   const links = $$(".pill ul a");

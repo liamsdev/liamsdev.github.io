@@ -16,6 +16,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="fx.css?v=1" />
+  <script>
+    (function () {
+      try {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("booted")) {
+          document.documentElement.classList.add("is-loading");
+          setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 5000);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <!-- animated data-network background -->
@@ -67,6 +78,7 @@
           <a href="https://www.linkedin.com/in/william-luvianus" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
           </a>
+          <button class="term-open mono" type="button" data-open-shell>open terminal <kbd>/</kbd></button>
         </div>
       </div>
 
@@ -89,8 +101,8 @@
             </div>
           </div>
         </div>
-        <div class="term glass" aria-hidden="true">
-          <div class="term-bar"><i></i><i></i><i></i><span class="mono">etl.pipeline</span></div>
+        <div class="term glass" role="button" tabindex="0" aria-label="Open the interactive terminal" data-open-shell>
+          <div class="term-bar"><i></i><i></i><i></i><span class="mono">etl.pipeline</span><span class="term-hint mono">click me ↗</span></div>
           <pre class="mono"><span class="c-mut">$</span> python -m etl.pipeline
 <span class="c-ok">✓</span> extract   <span class="c-mut">raw → staging</span>
 <span class="c-ok">✓</span> transform <span class="c-mut">clean + validate</span>
@@ -152,6 +164,12 @@
         </div>
       </div>
     </section>
+
+    <!-- BIG SCROLLING TYPE -->
+    <div class="bigtype" aria-hidden="true">
+      <div class="bigline" data-speed="-0.35"><span>Extract</span><i>✦</i><span class="outline">Transform</span><i>✦</i><span>Load</span><i>✦</i><span class="outline">Ship</span><i>✦</i><span>Extract</span><i>✦</i><span class="outline">Transform</span></div>
+      <div class="bigline" data-speed="0.28"><span class="outline">Clean data</span><i>✦</i><span class="grad">Reliable pipelines</span><i>✦</i><span class="outline">Real apps</span><i>✦</i><span class="grad">Clean data</span></div>
+    </div>
 
     <!-- WORK -->
     <section id="work" class="section">
@@ -328,6 +346,7 @@
     <a href="#home" class="mono">back to top ↑</a>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
+  <script src="fx.js?v=1"></script>
 </body>
 </html>
