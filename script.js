@@ -1,5 +1,7 @@
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.documentElement;
+  try { if (sessionStorage.getItem("lite")) root.classList.add("lite"); } catch (e) {}
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -126,6 +128,7 @@
     upd();
   }
 
+  onIntro(() => setTimeout(watchFrames, 1200));
   if (!finePointer || reduce) { drawNetwork(); return; }
 
   /* ── cursor spotlight ── */
@@ -193,7 +196,7 @@
     const paths = Array.from({ length: BUCKETS }, () => []);
 
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 1.5); // a soft background needs no retina resolution
+      dpr = 1; // a soft, slightly blurry background needs no retina resolution
       w = cv.width = Math.floor(innerWidth * dpr);
       h = cv.height = Math.floor(innerHeight * dpr);
       const count = Math.min(85, Math.round((innerWidth * innerHeight) / 15000));
@@ -210,6 +213,7 @@
       document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
     }
 
+    let k = 1; // movement scale, so speed stays the same at 30 or 60 draws per second
     const frame = () => {
       ctx.clearRect(0, 0, w, h);
       const L = LINK * dpr, M = MOUSE * dpr, L2 = L * L, n = nodes.length;
@@ -217,11 +221,11 @@
       for (let i = 0; i < n; i++) {
         const a = nodes[i];
         if (!reduce) {
-          a.x += a.vx; a.y += a.vy;
+          a.x += a.vx * k; a.y += a.vy * k;
           if (a.x < 0 || a.x > w) a.vx *= -1;
           if (a.y < 0 || a.y > h) a.vy *= -1;
           const dxm = mouse.x - a.x, dym = mouse.y - a.y, dm = Math.hypot(dxm, dym);
-          if (dm < M && dm > 1) { a.x += (dxm / dm) * 0.35 * dpr; a.y += (dym / dm) * 0.35 * dpr; }
+          if (dm < M && dm > 1) { a.x += (dxm / dm) * 0.35 * dpr * k; a.y += (dym / dm) * 0.35 * dpr * k; }
         }
         for (let j = i + 1; j < n; j++) {
           const b = nodes[j], dx = a.x - b.x;
@@ -252,13 +256,42 @@
     };
 
     // one loop at most; it sleeps while the tab is hidden
-    let running = false;
-    const loop = () => { if (document.hidden) { running = false; return; } frame(); requestAnimationFrame(loop); };
+    // Draw at most 30 times a second, and not at all while the page is being scrolled:
+    // the scroll gets the whole frame budget, and slow-drifting dots never look choppy.
+    let running = false, lastDraw = 0, lastScroll = 0;
+    addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
+    const loop = (now) => {
+      if (document.hidden || root.classList.contains("lite")) { running = false; return; }
+      if (now - lastDraw >= 32 && now - lastScroll > 160) {
+        k = Math.min(4, (now - lastDraw) / 16.7);
+        if (lastDraw === 0) k = 1;
+        lastDraw = now;
+        frame();
+      }
+      requestAnimationFrame(loop);
+    };
     const start = () => { if (!running && !reduce && !document.hidden) { running = true; requestAnimationFrame(loop); } };
     resize();
     addEventListener("resize", resize);
     document.addEventListener("visibilitychange", start);
     frame();
     start();
+  }
+
+  /* ── lite mode: if this device keeps dropping frames, keep the look but stop the costly extras ── */
+  function watchFrames() {
+    if (reduce || root.classList.contains("lite")) return;
+    let n = 0, slow = 0, last = 0;
+    const sample = (now) => {
+      if (document.hidden) { last = 0; requestAnimationFrame(sample); return; }
+      if (last) { n++; if (now - last > 30) slow++; }
+      last = now;
+      if (n < 150) { requestAnimationFrame(sample); return; }
+      if (slow / n > 0.2) {
+        root.classList.add("lite");
+        try { sessionStorage.setItem("lite", "1"); } catch (e) {}
+      }
+    };
+    requestAnimationFrame(sample);
   }
 })();
