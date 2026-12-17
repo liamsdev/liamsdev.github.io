@@ -271,16 +271,21 @@
 
         <article class="project glass spot reveal">
           <a class="shot tilt" data-tilt="5" href="https://liamsdev.github.io/printing-material-calculator/" target="_blank" rel="noopener" aria-label="Open the printing material calculator">
-            <img src="img/calculator.jpg" alt="Printing material calculator showing results" loading="lazy" decoding="async" width="1200" height="750" />
+            <img src="img/calculator.jpg" alt="Printing material calculator in dark mode, showing pieces per metre, per roll and the calculation breakdown" loading="lazy" decoding="async" width="1200" height="750" />
             <span class="live mono"><i></i>Live</span>
           </a>
           <div class="project-body">
-            <div class="meta mono"><span>Web tool</span><span>Open to use</span></div>
+            <div class="meta mono"><span>Web tool</span><span>Internship · PPIC</span></div>
             <h3>Printing material calculator</h3>
-            <p>Works out pieces per meter and per roll, the best print orientation and wasted material for a print
-              order, with a visual layout of one meter of material.</p>
+            <p>Replaces manual material-consumption maths for print orders: pieces per metre and per roll, the best
+              print orientation, and the metres and rolls an order needs, with a live layout diagram of one metre of material.</p>
+            <ul class="points">
+              <li>Compares both orientations and picks the one with the least waste</li>
+              <li>Pure calculation module with 14 unit tests, run by CI on every push</li>
+              <li>Shareable links, print to PDF, dark mode; no build step, no dependencies</li>
+            </ul>
             <div class="foot">
-              <ul class="tags mono"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+              <ul class="tags mono"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>node:test</li></ul>
               <a class="link" href="https://liamsdev.github.io/printing-material-calculator/" target="_blank" rel="noopener">Try it <span aria-hidden="true">↗</span></a>
             </div>
           </div>
