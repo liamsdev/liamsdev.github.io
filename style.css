@@ -54,12 +54,13 @@ main, .footer, .nav { position: relative; z-index: 1; }
 
 /* ───────── glass ───────── */
 .glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  /* a near-opaque tint instead of backdrop blur: blurring the animated canvas behind
+     every card had to be redone on every frame */
+  background: linear-gradient(180deg, rgba(20, 26, 50, 0.78), rgba(10, 14, 30, 0.7));
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
+.offscreen, .offscreen * { animation-play-state: paused !important; }
 /* mouse-follow border glow */
 .spot { position: relative; isolation: isolate; }
 .spot::before {

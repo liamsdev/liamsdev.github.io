@@ -131,13 +131,16 @@
   /* ── cursor spotlight ── */
   const spot = $(".spotlight");
   let tx = innerWidth / 2, ty = innerHeight / 3, sx = tx, sy = ty;
-  addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-  (function loop() {
+  let spotOn = false;
+  const spotLoop = () => {
     sx += (tx - sx) * 0.12; sy += (ty - sy) * 0.12;
     spot.style.setProperty("--sx", sx + "px");
     spot.style.setProperty("--sy", sy + "px");
-    requestAnimationFrame(loop);
-  })();
+    if (Math.abs(tx - sx) + Math.abs(ty - sy) > 0.5) requestAnimationFrame(spotLoop); else spotOn = false; // sleep when still
+  };
+  const wakeSpot = () => { if (!spotOn) { spotOn = true; requestAnimationFrame(spotLoop); } };
+  addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; wakeSpot(); }, { passive: true });
+  wakeSpot();
 
   /* ── border glow follows mouse ── */
   $$(".spot").forEach((el) => {
@@ -186,21 +189,22 @@
     let w, h, dpr, nodes = [];
     const mouse = { x: -9999, y: -9999 };
     const LINK = 130, MOUSE = 190;
+    const BUCKETS = 6; // links are batched into a few opacity levels: one stroke per level, not one per line
+    const paths = Array.from({ length: BUCKETS }, () => []);
 
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, 1.5); // a soft background needs no retina resolution
       w = cv.width = Math.floor(innerWidth * dpr);
       h = cv.height = Math.floor(innerHeight * dpr);
-      const count = Math.min(120, Math.round((innerWidth * innerHeight) / 13000));
+      const count = Math.min(85, Math.round((innerWidth * innerHeight) / 15000));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w, y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.25 * dpr, vy: (Math.random() - 0.5) * 0.25 * dpr,
         r: (Math.random() * 1.4 + 0.6) * dpr,
         hue: Math.random() < 0.15 ? 270 : Math.random() < 0.5 ? 200 : 225,
       }));
+      if (reduce) frame();
     };
-    resize();
-    addEventListener("resize", resize);
     if (finePointer) {
       addEventListener("pointermove", (e) => { mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr; }, { passive: true });
       document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
@@ -208,8 +212,9 @@
 
     const frame = () => {
       ctx.clearRect(0, 0, w, h);
-      const L = LINK * dpr, M = MOUSE * dpr;
-      for (let i = 0; i < nodes.length; i++) {
+      const L = LINK * dpr, M = MOUSE * dpr, L2 = L * L, n = nodes.length;
+      for (const b of paths) b.length = 0;
+      for (let i = 0; i < n; i++) {
         const a = nodes[i];
         if (!reduce) {
           a.x += a.vx; a.y += a.vy;
@@ -218,28 +223,42 @@
           const dxm = mouse.x - a.x, dym = mouse.y - a.y, dm = Math.hypot(dxm, dym);
           if (dm < M && dm > 1) { a.x += (dxm / dm) * 0.35 * dpr; a.y += (dym / dm) * 0.35 * dpr; }
         }
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
-          if (d < L * L) {
-            const o = (1 - Math.sqrt(d) / L) * 0.22;
-            ctx.strokeStyle = `rgba(122,162,255,${o})`;
-            ctx.lineWidth = dpr * 0.8;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
+        for (let j = i + 1; j < n; j++) {
+          const b = nodes[j], dx = a.x - b.x;
+          if (dx > L || dx < -L) continue;
+          const dy = a.y - b.y, d = dx * dx + dy * dy;
+          if (d < L2) paths[Math.min(BUCKETS - 1, ((Math.sqrt(d) / L) * BUCKETS) | 0)].push(a.x, a.y, b.x, b.y);
         }
-        const dm = Math.hypot(mouse.x - a.x, mouse.y - a.y);
-        if (dm < M) {
-          ctx.strokeStyle = `rgba(56,189,248,${(1 - dm / M) * 0.45})`;
+      }
+      ctx.lineWidth = dpr * 0.8;
+      for (let k = 0; k < BUCKETS; k++) {
+        const seg = paths[k];
+        if (!seg.length) continue;
+        ctx.strokeStyle = `rgba(122,162,255,${((1 - (k + 0.5) / BUCKETS) * 0.22).toFixed(3)})`;
+        ctx.beginPath();
+        for (let q = 0; q < seg.length; q += 4) { ctx.moveTo(seg[q], seg[q + 1]); ctx.lineTo(seg[q + 2], seg[q + 3]); }
+        ctx.stroke();
+      }
+      for (let i = 0; i < n; i++) {
+        const a = nodes[i], dm = Math.hypot(mouse.x - a.x, mouse.y - a.y), near = dm < M;
+        if (near) {
+          ctx.strokeStyle = `rgba(56,189,248,${((1 - dm / M) * 0.45).toFixed(3)})`;
           ctx.lineWidth = dpr;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
-        ctx.fillStyle = `hsla(${a.hue}, 95%, 72%, ${dm < M ? 0.95 : 0.6})`;
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r * (dm < M ? 1.6 : 1), 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `hsla(${a.hue}, 95%, 72%, ${near ? 0.95 : 0.6})`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r * (near ? 1.6 : 1), 0, Math.PI * 2); ctx.fill();
       }
-      if (!reduce && !document.hidden) requestAnimationFrame(frame);
     };
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && !reduce) requestAnimationFrame(frame); });
+
+    // one loop at most; it sleeps while the tab is hidden
+    let running = false;
+    const loop = () => { if (document.hidden) { running = false; return; } frame(); requestAnimationFrame(loop); };
+    const start = () => { if (!running && !reduce && !document.hidden) { running = true; requestAnimationFrame(loop); } };
+    resize();
+    addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", start);
     frame();
+    start();
   }
 })();

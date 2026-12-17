@@ -101,25 +101,32 @@
     }));
   }
 
+  /* ── pause looping CSS animations while their block is off-screen ── */
+  if ("IntersectionObserver" in window) {
+    const idle = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("offscreen", !e.isIntersecting)));
+    document.querySelectorAll(".hero, .marquee, .contact-card, .term").forEach((n) => idle.observe(n));
+  }
+
   /* ── cursor ring + click bursts ── */
   if (fine && !reduce) {
     const ring = el("div", "cursor-ring hide"), dot = el("div", "cursor-dot hide");
     document.body.append(ring, dot);
-    let x = -100, y = -100, rx = x, ry = y;
+    let x = -100, y = -100, rx = x, ry = y, ringOn = false;
+    const loop = () => {
+      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+      if (Math.abs(x - rx) + Math.abs(y - ry) > 0.3) requestAnimationFrame(loop); else ringOn = false; // sleep when still
+    };
     addEventListener("pointermove", (e) => {
       x = e.clientX; y = e.clientY;
+      if (!ringOn) { ringOn = true; requestAnimationFrame(loop); }
       ring.classList.remove("hide"); dot.classList.remove("hide");
       ring.classList.toggle("big", !!e.target.closest("a, button, [role=button], .tilt, input"));
     }, { passive: true });
     document.addEventListener("pointerleave", () => { ring.classList.add("hide"); dot.classList.add("hide"); });
     addEventListener("pointerdown", () => ring.classList.add("press"));
     addEventListener("pointerup", () => ring.classList.remove("press"));
-    (function loop() {
-      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
-      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-      dot.style.transform = `translate3d(${x}px,${y}px,0)`;
-      requestAnimationFrame(loop);
-    })();
 
     const colors = ["#7aa2ff", "#38bdf8", "#a78bfa", "#4ade80"];
     addEventListener("click", (e) => {
