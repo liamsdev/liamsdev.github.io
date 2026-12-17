@@ -91,7 +91,7 @@
     const hio = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { decode(e.target); hio.unobserve(e.target); }
     }), { threshold: 0.6 });
-    $$(".sec-head h2, .contact-card h2").forEach((h) => hio.observe(h));
+    $$(".kicker").forEach((h) => hio.observe(h));
   }
 
   /* ── hero letters pop on hover ── */
@@ -135,6 +135,85 @@
         document.body.appendChild(p);
         p.addEventListener("animationend", () => p.parentNode && p.parentNode.removeChild(p));
       }
+    });
+  }
+
+  /* ── cinematic reveals ── */
+  if (!reduce) {
+    root.classList.add("cine");
+
+    // wrap every word of the given text nodes; returns the next index
+    const splitWords = (container, make) => {
+      let i = 0;
+      const walk = (node) => [...node.childNodes].forEach((c) => {
+        if (c.nodeType === 1) { walk(c); return; }
+        if (c.nodeType !== 3 || !c.textContent.trim()) return;
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          frag.appendChild(make(part, i++));
+        });
+        c.replaceWith(frag);
+      });
+      walk(container);
+    };
+    $$(".sec-head h2, .contact-card h2").forEach((h) => splitWords(h, (w, i) => {
+      const o = el("span", "wd"), inner = el("span");
+      inner.textContent = w; inner.style.setProperty("--i", i); o.appendChild(inner); return o;
+    }));
+    $$(".about-big").forEach((p) => splitWords(p, (w, i) => {
+      const s = el("span", "bw"); s.textContent = w; s.style.setProperty("--i", i); return s;
+    }));
+
+    // stagger siblings so groups cascade in
+    [".cards3 > *", ".projects > *", ".rows > li", ".timeline > li", ".certs .cert"].forEach((sel) =>
+      $$(sel).forEach((e, i) => e.style.setProperty("--d", (i % 4) * 0.11 + "s")));
+
+    // when a reveal has played, hand control back to hover / tilt
+    const markDone = (e, wait) => setTimeout(() => e.classList.add("done"), wait);
+    const mo = new MutationObserver((ms) => ms.forEach(({ target: t }) => {
+      if (!t.classList.contains("in") || t.dataset.watched) return;
+      t.dataset.watched = "1";
+      markDone(t, 1500 + parseFloat(getComputedStyle(t).getPropertyValue("--d") || 0) * 1000);
+      $$(".cert", t).forEach((c) => markDone(c, 1900));
+    }));
+    $$(".reveal").forEach((r) => mo.observe(r, { attributes: true, attributeFilter: ["class"] }));
+
+    // hero: light flare and a quick rgb split once the name has landed
+    const name = $(".name");
+    const heroFx = () => setTimeout(() => {
+      const f = el("span", "flare"); name.appendChild(f);
+      requestAnimationFrame(() => f.classList.add("go"));
+      name.classList.add("glitch");
+      setTimeout(() => name.classList.remove("glitch"), 450);
+    }, 1850);
+    const whenIntro = (fn) => {
+      if (!root.classList.contains("is-loading")) return fn();
+      let fired = false;
+      const go = () => { if (!fired) { fired = true; fn(); } };
+      addEventListener("intro:done", go, { once: true });
+      setTimeout(go, 5200);
+    };
+    if (name) whenIntro(heroFx);
+
+    // masked elements report zero visible area to IntersectionObserver, so
+    // trigger every reveal from its box position too; anything already
+    // scrolled past (a fast fling or a nav jump) is revealed as well
+    const masked = $$(".reveal");
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      masked.forEach((t) => {
+        if (t.classList.contains("in")) return;
+        const r = t.getBoundingClientRect();
+        if (r.top < innerHeight * 0.9) t.classList.add("in");
+      });
+    };
+    whenIntro(() => {
+      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+      addEventListener("resize", check);
+      check();
     });
   }
 

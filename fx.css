@@ -107,3 +107,91 @@ kbd { font-family: var(--mono); font-size: 0.7rem; padding: 1px 6px; border-radi
 @media (prefers-reduced-motion: reduce) {
   .boot, .cursor-ring, .cursor-dot, .burst { display: none !important; }
 }
+
+/* ───────── cinematic reveals (After Effects style) ───────── */
+/* containers stay put; their pieces animate */
+.cine .sec-head.reveal, .cine .about-big.reveal, .cine .contact-card.reveal { opacity: 1; transform: none; filter: none; }
+
+/* masked word rise for headings */
+.wd { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 0.04em 0.12em; margin: 0 -0.04em -0.12em; }
+.wd > span { display: inline-block; transform: translateY(115%) rotate(7deg); transform-origin: 0 100%;
+  transition: transform 1.1s cubic-bezier(0.19, 1, 0.22, 1); transition-delay: calc(0.15s + var(--i) * 75ms); }
+.in .wd > span { transform: none; }
+.cine h2 .grad { background: none; }
+.cine h2 .grad .wd > span { background: var(--grad); background-size: 220% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: transform 1.1s cubic-bezier(0.19, 1, 0.22, 1), background-position 1.6s ease; transition-delay: calc(0.15s + var(--i) * 75ms), calc(0.7s + var(--i) * 75ms); }
+.cine .in h2 .grad .wd > span { background-position: 0 0; }
+
+/* kicker: line draws in, text decodes */
+.cine .kicker::before { content: ""; display: inline-block; width: 0; height: 1px; margin-right: 0; vertical-align: middle; background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan); transition: width 0.8s var(--ease), margin 0.8s var(--ease); }
+.cine .in .kicker::before { width: 28px; margin-right: 10px; }
+
+/* paragraph: words fade in from blur */
+.bw { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(0.35em);
+  transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s var(--ease); transition-delay: calc(var(--i) * 18ms); }
+.in .bw { opacity: 1; filter: none; transform: none; }
+
+/* cards: wipe up through a mask, like a track matte */
+.cine .card.reveal, .cine .project.reveal, .cine .cert, .cine .rows li.reveal, .cine .timeline li.reveal {
+  opacity: 1; filter: none; transform: translateY(60px);
+  clip-path: inset(0 0 100% 0 round 20px);
+  transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1), transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.3s;
+  transition-delay: var(--d, 0s); }
+.cine .card.reveal.in, .cine .project.reveal.in, .cine .in .cert, .cine .rows li.reveal.in, .cine .timeline li.reveal.in {
+  transform: none; clip-path: inset(-6px -6px -6px -6px round 20px); }
+.cine .timeline li.reveal { transform: translateX(-40px); clip-path: inset(0 100% 0 0); }
+.cine .timeline li.reveal.in { transform: none; clip-path: inset(-6px -20px -6px -40px); }
+.cine .cert { transform: translateX(40px); clip-path: inset(0 0 0 100% round 16px); }
+
+/* project screenshots settle from a slow zoom (ken burns) */
+.cine .project .shot img { transform: scale(1.35); transition: transform 1.8s cubic-bezier(0.19, 1, 0.22, 1); transition-delay: var(--d, 0s); }
+.cine .project.in .shot img { transform: scale(1); }
+.cine .project.in:hover .shot img { transform: scale(1.05); transition-duration: 0.8s; transition-delay: 0s; }
+
+/* hero photo card opens like an iris */
+.cine .hero-visual.reveal { opacity: 1; filter: none; transform: none; clip-path: circle(0% at 50% 50%);
+  transition: clip-path 1.4s cubic-bezier(0.77, 0, 0.18, 1); transition-delay: 0.35s; }
+.cine .hero-visual.reveal.in { clip-path: circle(75% at 50% 50%); }
+@media (max-width: 960px) { .cine .hero-visual.reveal.in { clip-path: circle(100% at 50% 50%); } }
+
+/* contact card expands from the centre */
+.cine .contact-card.reveal { clip-path: inset(30% 30% round 30px); transform: scale(0.96);
+  transition: clip-path 1.3s cubic-bezier(0.77, 0, 0.18, 1), transform 1.3s cubic-bezier(0.19, 1, 0.22, 1); }
+.cine .contact-card.reveal.in { clip-path: inset(0 round 30px); transform: none; }
+
+/* hero: light flare + rgb split when the name lands */
+.name { position: relative; }
+.flare { position: absolute; top: -10%; bottom: -10%; left: 0; width: 28%; pointer-events: none; mix-blend-mode: overlay;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.95), transparent); filter: blur(6px);
+  transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+.flare.go { animation: flare 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes flare { 0% { opacity: 0; transform: translateX(-120%) skewX(-18deg); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateX(420%) skewX(-18deg); } }
+.name.glitch { animation: rgb 0.42s steps(2) 1; }
+@keyframes rgb {
+  0% { text-shadow: -4px 0 rgba(255, 0, 80, 0.8), 4px 0 rgba(0, 220, 255, 0.8); transform: translateX(2px); }
+  50% { text-shadow: 3px 0 rgba(255, 0, 80, 0.8), -3px 0 rgba(0, 220, 255, 0.8); transform: translateX(-2px) skewX(-4deg); }
+  100% { text-shadow: none; transform: none; }
+}
+
+/* tidy-ups: keep tilt and hover lift working after a reveal */
+.card.reveal.in { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.project.reveal.in:hover { transform: translateY(-6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wd > span, .bw { transform: none !important; opacity: 1 !important; filter: none !important; }
+  .flare { display: none; }
+}
+
+/* once a reveal has finished, hand transforms back to hover/tilt effects */
+.cine .reveal.done, .cine .cert.done { clip-path: none !important; transition-delay: 0s !important; }
+.cine .card.reveal.in { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.cine .card.done { transition: transform 0.5s var(--ease); }
+.cine .card.done.is-tilting { transition: transform 0.08s linear; }
+.cine .project.done { transition: transform 0.4s var(--ease), border-color 0.3s; }
+.cine .project.done:hover { transform: translateY(-6px); }
+
+/* highlighter swipes across after the words land */
+.cine .about-big .hl { background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 0.9s cubic-bezier(0.77, 0, 0.18, 1) 0.9s; }
+.cine .about-big.in .hl { background-size: 100% 100%; }
