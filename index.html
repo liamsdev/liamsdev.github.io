@@ -228,6 +228,27 @@
         </article>
 
         <article class="project glass spot reveal">
+          <a class="shot tilt" data-tilt="5" href="https://github.com/liamsdev/saas-revenue-analytics-dbt" target="_blank" rel="noopener" aria-label="SaaS revenue analytics dbt ELT project on GitHub">
+            <img src="img/saas-dbt.jpg" alt="SaaS revenue analytics executive dashboard powered by dbt and DuckDB" loading="lazy" decoding="async" width="1200" height="750" />
+          </a>
+          <div class="project-body">
+            <div class="meta mono"><span>Analytics Engineering</span><span>Personal project</span></div>
+            <h3>SaaS revenue analytics &amp; modern ELT platform</h3>
+            <p>End-to-end Medallion warehouse (Bronze → Silver → Gold) transforming messy multi-format SaaS exports
+              (CSV &amp; JSONL) into MRR waterfall, cohort retention and customer-health marts with dbt-core and DuckDB.</p>
+            <ul class="points">
+              <li>9 dbt models across staging, intermediate and Gold marts with reusable Jinja macros</li>
+              <li>45 automated dbt tests (incl. MRR waterfall accounting reconciliation) + pytest &amp; GitHub Actions CI</li>
+              <li>Interactive Streamlit &amp; Plotly executive dashboard for ARR, NRR, cohorts and churn risk</li>
+            </ul>
+            <div class="foot">
+              <ul class="tags mono"><li>dbt</li><li>DuckDB</li><li>Python</li><li>SQL</li><li>Streamlit</li></ul>
+              <a class="link" href="https://github.com/liamsdev/saas-revenue-analytics-dbt" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project glass spot reveal">
           <a class="shot tilt" data-tilt="5" href="https://sariciptasukses.com" target="_blank" rel="noopener" aria-label="PT Sari Cipta Sukses website">
             <img src="img/sariciptasukses.jpg" alt="Homepage of the PT Sari Cipta Sukses website" loading="lazy" decoding="async" width="1200" height="750" />
             <span class="live mono"><i></i>Live</span>
@@ -351,7 +372,7 @@
           </div>
           <h3 class="mono">toolbox</h3>
           <div class="toolbox">
-            <div><b>Data</b><span>Python, SQL, Pandas, NumPy, DuckDB, PostgreSQL, MySQL, SQLite</span></div>
+            <div><b>Data</b><span>Python, SQL, dbt, Pandas, NumPy, DuckDB, PostgreSQL, MySQL, SQLite</span></div>
             <div><b>ML &amp; BI</b><span>scikit-learn, XGBoost, SciPy, Streamlit, Plotly, Seaborn</span></div>
             <div><b>Web</b><span>Laravel, PHP, JavaScript, Tailwind CSS, Alpine.js, HTML/CSS</span></div>
             <div><b>Tools</b><span>Git, GitHub Actions, pytest, Jupyter, VS Code</span></div>

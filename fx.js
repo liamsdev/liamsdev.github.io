@@ -227,6 +227,7 @@
   /* ── interactive shell ── */
   const projects = [
     ["etl", "E-commerce ETL pipeline & data warehouse", "https://github.com/liamsdev/ecommerce-etl-data-warehouse"],
+    ["dbt", "SaaS revenue analytics & modern ELT platform", "https://github.com/liamsdev/saas-revenue-analytics-dbt"],
     ["scs", "PT Sari Cipta Sukses: company website & catalogue", "https://sariciptasukses.com"],
     ["gpa", "Student learning style & GPA prediction", "https://github.com/liamsdev/student-learning-style-gpa-prediction"],
     ["calc", "Printing material calculator", "https://liamsdev.github.io/printing-material-calculator/"],
@@ -238,7 +239,7 @@
       "  about      who I am",
       "  skills     what I work with",
       "  projects   selected work",
-      "  open &lt;id&gt;  open a project (etl, scs, gpa, calc)",
+      "  open &lt;id&gt;  open a project (etl, dbt, scs, gpa, calc)",
       "  journey    experience",
       "  contact    where to reach me",
       "  theme      shuffle the accent colour",
@@ -252,18 +253,18 @@
       '<span class="mut">status: open to internships · Yogyakarta, ID</span>',
     ],
     skills: () => [
-      '<span class="acc">data</span>   Python · SQL · Pandas · DuckDB · PostgreSQL · MySQL',
+      '<span class="acc">data</span>   Python · SQL · dbt · Pandas · DuckDB · PostgreSQL · MySQL',
       '<span class="acc">ml</span>     scikit-learn · XGBoost · Streamlit · Plotly',
       '<span class="acc">web</span>    Laravel · PHP · JavaScript · Tailwind · Alpine.js',
       '<span class="acc">tools</span>  Git · GitHub Actions · pytest · Jupyter',
     ],
     projects: () => [
       ...projects.map(([id, t]) => `  <span class="acc">${id.padEnd(5)}</span> ${esc(t)}`),
-      '<span class="mut">type "open etl" (or scs, gpa, calc) to open one</span>',
+      '<span class="mut">type "open etl" (or dbt, scs, gpa, calc) to open one</span>',
     ],
     open: (arg) => {
       const p = projects.find(([id]) => id === arg);
-      if (!p) return ['<span class="err">usage: open etl | scs | gpa | calc</span>'];
+      if (!p) return ['<span class="err">usage: open etl | dbt | scs | gpa | calc</span>'];
       window.open(p[2], "_blank", "noopener");
       return [`opening ${link(p[2], p[1])} …`];
     },
